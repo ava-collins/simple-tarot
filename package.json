@@ -1,0 +1,23 @@
+{
+    "name": "simpletarot",
+    "private": true,
+    "packageManager": "yarn@4.15.0",
+    "license": "CC0-1.0",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "engines": {
+        "node": ">=24"
+    },
+    "scripts": {
+        "lint": "eslint . --max-warnings 0",
+        "test:scripts": "node --test scripts/verify.test.mjs",
+        "verify": "node scripts/verify.mjs"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0"
+    }
+}

@@ -1,0 +1,27 @@
+# Dependencies and Yarn
+node_modules/
+.yarn/*
+!.yarn/releases
+!.yarn/plugins
+!.yarn/patches
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build and test output
+dist/
+coverage/
+*.log
+
+# OS
+.DS_Store
+
+# Agent scratch; working docs belong in the vault, never here
+.superpowers/
+docs/superpowers/
+
+# Claude Code, per machine
+.claude/settings.local.json
+.claude/worktrees/
