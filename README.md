@@ -5,46 +5,23 @@ answers each thing the person asked about, through what is pictured on the card.
 comes from one call to Claude Sonnet 4.6 on Amazon Bedrock, given only the card and the
 question.
 
-The app is built by AI coding agents working through milestone plans that I write and
-review. This repository is the second build. It starts from a verification harness, before
-any app screens or real model calls.
-
 ## The first build, and where its RAG design missed
 
+This repository is the second build at AI generation. The first used a RAG design and missed
+because RAG was not the right implementation.
+
 The first build, kept at [simple-tarot-archive](https://github.com/ava-collins/simple-tarot-archive),
-was a retrieval-augmented generation (RAG) pipeline. A hand-authored corpus of card meanings
+was a retrieval-augmented generation (RAG) pipeline. A private corpus of card meanings
 and imagery sat in an Amazon Bedrock Knowledge Base, retrieval pulled the passages for the
 drawn card, and Amazon Nova Lite wrote the reading from them.
 
-The readings came out generic. The first diagnosis was that the corpus was too thin, so days
-went into hand-writing imagery statements for each card. That diagnosis was wrong:
-
 - **The model ignored the retrieved context.** In an A/B test, Nova Lite used none of the 7–8
   imagery lines it was given, in 12 of 12 readings.
-- **A stronger model did not need it.** Given only the card's name and the question, with no
-  retrieval at all, Claude Sonnet 4.6 grounded every answer in specific, mostly accurate
-  details of the 1909 card.
 - **The evaluation could not see the problem.** It measured the structure of a reading, such as
   how many sections it had, not what the reading said. Generic readings passed every check.
 
-RAG was solving a knowledge gap the right model did not have. The real failure was in
-evaluation and diagnosis: nothing showed what each step of a reading actually did, so effort
-went into the wrong part of the system.
-
-## Why a new repository
-
-The agents building the first version worked from its instructions, skills, docs and memory,
-and all of them described the RAG design. Every session was pulled back toward it, and agents
-had added rules there that created manual work nobody had decided on. Cleaning that up in place
-would have been one very large diff to review, while every session in the meantime still read
-the old guidance.
-
-A new repository starts with nothing an agent did not need. The parts that worked (the Expo
-app, the UI library, authentication and infrastructure, about 23,000 lines) are copied in one
-milestone at a time, not retyped, and the old repository stays readable as the archive.
-
-So this build begins with the tools for seeing what a reading actually did, and with
-guardrails that keep agents on one goal.
+RAG was solving an application goal that didn't need to exist, the need for custom content.
+By using open domain content from 1909 Smith deck RAG can be skipped and go straight to model.
 
 ## What the harness is for
 

@@ -51,6 +51,37 @@ async function performReading(request, reader, events) {
 | `validate` | M1 |
 | `events.append` | M1 local store; M6 DynamoDB |
 
+## Scope: one milestone at a time
+
+The current milestone is in the vault's `active-goal.md`, printed at the start of every
+session. If you find a problem outside it, file a Linear issue in the project *Simple Tarot
+rebuild* with the label `parked`, tell Ava in one line, and do not start it.
+
+## Done means evidence
+
+A milestone closes only with evidence Ava has seen, of the kind its row in the spec's
+milestone table names (vault `SIMPLE-TAROT/specs/2026-12-10-harness-first-rebuild-design.md`).
+For anything that changes readings, that is a harness run she has read in the admin app,
+with her notes taken to planning. Unit tests and `yarn verify` alone never close a
+milestone, and automated checks are never reported as a verdict on reading quality.
+
+## Memory holds pointers
+
+A project memory names where the truth lives (a Linear issue, `active-goal.md`, a spec) and
+never restates state, decisions or rules. Feedback memories, which record how Ava wants
+work done, are the long-lived kind. Stage 7 of `~/.claude/rules/sdlc-workflow.md` reviews
+memory at each milestone close.
+
+## Timebox
+
+Each milestone's plan estimates its sessions. When a milestone reaches twice its estimate,
+stop and re-plan with Ava before doing more.
+
+## Adding rules
+
+A rule that creates manual work for Ava, or limits how she works, needs her OK first:
+`~/.claude/rules/rule-writing-gate.md`.
+
 ## Agent working documents
 
 Specs, plans, decision records, research, review and test notes go to the vault folder printed
