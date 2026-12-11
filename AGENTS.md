@@ -22,6 +22,35 @@ commits it herself. This covers every workspace, every branch, and amend, rebase
 commits as well as new ones. For Claude Code, `.claude/hooks/confirm-git-commit.sh` enforces it:
 every commit-creating git command asks first.
 
+## The reading spine
+
+The whole runtime is one loop. Each milestone fills in one line.
+
+```ts
+async function performReading(request, reader, events) {
+  const draw    = drawCard(request);                 // harness-owned; random, or fixed when allowed
+  const context = buildContext(draw, request);       // exactly what the model sees
+  const text    = await reader.generate(context);    // the only LLM step
+  const reading = validate(text, draw);              // harness-owned; retry the reader once on failure
+  await events.append(reading);                      // the log is the system
+  return reading;
+}
+```
+
+- **The LLM decides, the harness executes.** The model only interprets. Drawing, validation,
+  retry, persistence and failure handling are ordinary code.
+- **A reader is data:** `{ id, modelId, systemPrompt, maxTokens, temperature? }`. Comparing
+  Sonnet with Haiku, or prompt v1 with v2, is two harness runs with two reader ids, not a
+  bespoke A/B script.
+
+| Line | Filled in by |
+|---|---|
+| `drawCard` | M1 (random, or fixed under harness overrides) |
+| `buildContext` | M1 for the fake reader; M7 for the Sonnet prompt |
+| `reader.generate` | M1 fake reader `fake/v1`; M7 Sonnet reader |
+| `validate` | M1 |
+| `events.append` | M1 local store; M6 DynamoDB |
+
 ## Agent working documents
 
 Specs, plans, decision records, research, review and test notes go to the vault folder printed
